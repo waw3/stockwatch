@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "pm2": "pm2",
-    "start": "nodemon ./bin/www",
-    "start:staging": "pm2 start",
-    "dev": "concurrently \"pm2 start\" \"gulp\"",
+    "start": "node init && nodemon ./bin/www",
+    "start:staging": "node init && pm2 start",
+    "dev": "node init && concurrently \"pm2 start\" \"gulp\"",
     "monitor": "pm2 monit",
     "reload-env": "pm2 reload --update-env ecosystem.config.js",
     "stop": "pm2 stop ecosystem.config.js",
